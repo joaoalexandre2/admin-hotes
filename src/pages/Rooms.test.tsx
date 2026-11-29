@@ -94,7 +94,7 @@ describe("Rooms (lista de quartos)", () => {
     } as unknown as ReturnType<typeof useRooms>);
 
     renderizar();
-    fireEvent.click(screen.getAllByText("+ Novo Quarto")[0]);
+    fireEvent.click(screen.getByText("+ Novo Quarto"));
 
     expect(screen.getByText("rota:/app/hotels/1/rooms/new")).toBeTruthy();
   });
