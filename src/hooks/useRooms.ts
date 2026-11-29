@@ -44,8 +44,8 @@ export function useRooms(hotelId?: number) {
         const res = await api.get("/rooms"); // todos os quartos
         return res.data;
       } else {
-        // URL correta de acordo com seu RoomController
-        const res = await api.get(`/rooms/${hotelId}/rooms`);
+        // Endpoint do RoomController do backend-hotels-api: GET /api/v1/rooms/hotel/{hotelId}
+        const res = await api.get(`/rooms/hotel/${hotelId}`);
         return res.data;
       }
     },
