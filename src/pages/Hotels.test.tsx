@@ -34,7 +34,7 @@ describe("Hotels (lista)", () => {
 
     renderizar();
 
-    screen.getByText("Carregando hotéis...");
+    expect(screen.getByText("Carregando hotéis...")).toBeTruthy();
   });
 
   it("mostra a mensagem de erro quando a busca falha", () => {
@@ -46,7 +46,7 @@ describe("Hotels (lista)", () => {
 
     renderizar();
 
-    screen.getByText("Erro ao carregar hotéis");
+    expect(screen.getByText("Erro ao carregar hotéis")).toBeTruthy();
   });
 
   it("lista nome e cidade de cada hotel", () => {
@@ -61,9 +61,9 @@ describe("Hotels (lista)", () => {
 
     renderizar();
 
-    screen.getByText("Hotel Sol");
-    screen.getByText("Curitiba");
-    screen.getByText("Hotel Lua");
-    screen.getByText("Florianópolis");
+    expect(screen.getByText("Hotel Sol")).toBeTruthy();
+    expect(screen.getByText("Curitiba")).toBeTruthy();
+    expect(screen.getByText("Hotel Lua")).toBeTruthy();
+    expect(screen.getByText("Florianópolis")).toBeTruthy();
   });
 });
