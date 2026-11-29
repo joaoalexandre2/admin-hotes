@@ -55,11 +55,13 @@ Sem essa variável, o painel usa a API publicada no Render.
 
 ## 🔐 Autenticação
 
-O login usa a **sessão da API** (cookie `httpOnly`), sem guardar credenciais no navegador:
+O painel foi feito para usar **sessão da API** (cookie `httpOnly`), sem guardar credenciais no navegador:
 
-- `POST /auth/login`, `GET /auth/me` e `POST /auth/logout`, do [backend-hotels-api](https://github.com/joaoalexandre2/backend-hotels-api)
+- Espera `POST /auth/login`, `GET /auth/me` e `POST /auth/logout` no [backend-hotels-api](https://github.com/joaoalexandre2/backend-hotels-api)
 - As rotas do painel só abrem se `/auth/me` confirmar a sessão
-- O Axios envia `withCredentials` e o cabeçalho `X-Requested-With`, exigidos pela API
+- O Axios envia `withCredentials` e o cabeçalho `X-Requested-With`
+
+> **Pendência:** a autenticação do backend ainda está em migração e esses endpoints não estão funcionais. Até lá, o login deste painel não funciona contra o backend.
 
 ## 📜 Scripts
 
@@ -68,7 +70,11 @@ O login usa a **sessão da API** (cookie `httpOnly`), sem guardar credenciais no
 | `npm run dev` | Servidor de desenvolvimento |
 | `npm run build` | Checagem de tipos + build de produção |
 | `npm run preview` | Pré-visualiza o build |
-| `npm run lint` | Roda o ESLint |
+| `npm run lint` | Roda o ESLint (hoje há erros de tipagem, como uso de `any`; ainda não faz parte da CI) |
+
+## ✅ Integração contínua
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda `npm ci` e `npm run build` a cada push na `main` e em cada pull request.
 
 ## 📁 Estrutura
 
