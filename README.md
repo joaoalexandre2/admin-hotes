@@ -1,100 +1,128 @@
-<div align="center">
+# Admin Hotels
 
-# 🏨 Admin Hotels
+Painel administrativo em React e TypeScript para cadastrar, editar e excluir hotéis e quartos. Consome a API do [backend-hotels-api](https://github.com/joaoalexandre2/backend-hotels-api).
 
-### Painel administrativo para gerenciar hotéis e quartos
+## Problema que resolve
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)
+A equipe que cadastra hotéis e quartos precisa de uma interface para manter esses dados sem usar chamadas HTTP manuais. O painel cobre esse CRUD.
 
-**Frontend** · [Ver API (Spring Boot)](https://github.com/joaoalexandre2/backend-hotels-api)
+## Estado das funcionalidades
 
-</div>
-
----
-
-## ✨ Funcionalidades
-
-| | |
+| Funcionalidade | Status |
 |---|---|
-| 🏨 **Hotéis** | Listagem, busca, cadastro, edição e exclusão |
-| 🛏️ **Quartos** | Listagem, cadastro e edição, com filtro por hotel |
-| 📊 **Dashboard** | Painel inicial de acesso rápido |
-| 🔒 **Rotas protegidas** | Áreas do painel só abrem após o login |
+| Login e rotas protegidas | Implementado no painel. Depende da sessão do backend, que está concluída no `main` do backend-hotels-api. |
+| Listagem de hotéis | Implementado |
+| Cadastro, edição e exclusão de hotéis | Implementado |
+| Listagem de quartos por hotel | Implementado |
+| Cadastro e edição de quartos | Implementado |
+| Validação de quarto antes do envio | Implementado. Espelha as regras do backend. |
+| Dashboard | Parcial. É uma tela estática, sem números nem dados da API. |
+| Upload de imagens de hotéis e quartos | Planejado. A API tem o endpoint, mas o painel não envia arquivos. |
+| Busca de hotéis | Planejado. Existe um arquivo `src/hooks/searchHotel.ts`, mas nenhuma tela o usa. |
+| Filtro de quartos por tipo ou disponibilidade | Planejado |
 
-## 🧩 Como funciona
+## Tecnologias
+
+- React 19 e TypeScript
+- Vite
+- React Router, para as rotas
+- TanStack React Query, para o estado vindo da API
+- Axios, para as chamadas HTTP
+- Tailwind CSS 4 e CSS próprio por tela
+- ESLint, para o lint
+- Vitest, React Testing Library e jsdom, para os testes
+
+## Arquitetura
 
 ```mermaid
 flowchart LR
-    U([👤 Administrador]) --> F[⚛️ Admin Hotels<br/>React + React Query]
-    F -- "Axios / REST" --> A[☕ backend-hotels-api<br/>Spring Boot]
-    A --> D[(🗄️ Banco de dados)]
+    U([Administrador]) --> P[React + React Query]
+    P -- "Axios, com cookie de sessão" --> A[API Spring Boot]
+    A --> D[(PostgreSQL)]
 ```
 
-## 🚀 Começando
+- **`src/api`:** duas instâncias do Axios. `api` aponta para `/api/v1` (hotéis e quartos). `authApi` aponta para `/auth` (login, usuário atual e logout). Ambas enviam cookies e o cabeçalho `X-Requested-With`, exigido pela API.
+- **`src/hooks`:** consultas e mutações com React Query. Cada entidade tem o seu hook, por exemplo `useHotels` e `useRooms`.
+- **`src/routes`:** `ProtectedRoute` só libera as telas do painel quando a sessão é confirmada por `GET /auth/me`.
+- **`src/pages`:** uma tela por caso de uso. Os formulários de hotel e quarto usam o mesmo componente para criar e editar, conforme a rota tenha `id` ou não.
+- **`src/types`:** tipos de `Hotel` e `Room`, com os campos que o painel usa.
 
-Requisitos: Node.js 20+.
+## Estrutura de pastas
+
+```
+src/
+├── api/          # clientes Axios (api e authApi)
+├── components/   # RoomCard, HotelCard e Sidebar
+├── hooks/        # React Query: hotéis, quartos e sessão
+├── layouts/      # AdminLayout
+├── pages/        # Login, Dashboard, Hotels, Rooms e formulários
+├── routes/       # ProtectedRoute
+├── style/        # CSS por tela
+└── types/        # tipos de hotel e quarto
+```
+
+## Requisitos
+
+- Node.js 22, como no CI
+- O backend-hotels-api rodando, ou acesso à API publicada
+
+## Instalação e execução
 
 ```bash
 git clone https://github.com/joaoalexandre2/admin-hotes.git
 cd admin-hotes
-npm install
+npm ci
 npm run dev
 ```
 
-Configure a origem da API criando um arquivo `.env`:
+## Configuração de ambiente
 
-```env
-VITE_API_URL=http://localhost:8080
-```
+Crie um arquivo `.env` na raiz, se quiser apontar para outra API. O modelo está em [`.env.example`](.env.example).
 
-Sem essa variável, o painel usa a API publicada no Render.
+| Variável | Obrigatória | Padrão | Uso |
+|---|---|---|---|
+| `VITE_API_URL` | não | API publicada no Render | Origem da API, sem `/api/v1`. Em desenvolvimento local: `http://localhost:8080` |
 
-## 🔐 Autenticação
-
-O painel foi feito para usar **sessão da API** (cookie `httpOnly`), sem guardar credenciais no navegador:
-
-- Espera `POST /auth/login`, `GET /auth/me` e `POST /auth/logout` no [backend-hotels-api](https://github.com/joaoalexandre2/backend-hotels-api)
-- As rotas do painel só abrem se `/auth/me` confirmar a sessão
-- O Axios envia `withCredentials` e o cabeçalho `X-Requested-With`
-
-> **Pendência:** a autenticação do backend ainda está em migração e esses endpoints não estão funcionais. Até lá, o login deste painel não funciona contra o backend.
-
-## 📜 Scripts
+## Scripts
 
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Checagem de tipos + build de produção |
+| `npm run build` | Checagem de tipos e build de produção |
 | `npm run preview` | Pré-visualiza o build |
-| `npm run lint` | Roda o ESLint (hoje há erros de tipagem, como uso de `any`; ainda não faz parte da CI) |
+| `npm run lint` | Roda o ESLint |
+| `npm test` | Roda os testes com Vitest |
 
-## ✅ Integração contínua
+## Testes
 
-O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda `npm ci` e `npm run build` a cada push na `main` e em cada pull request.
+- **Hooks:** `useRooms` (endpoint por hotel e ausência de `hotelId`) e `useHotels` (campo `content` da paginação).
+- **Páginas:** `Hotels` (carregamento, erro e lista), `Rooms` (carregamento, erro, vazio, lista e navegação), `HotelsForm` (validação e edição) e `RoomsForm` (validação e edição).
+- O CI roda lint, testes, build e a checagem de vulnerabilidades (`npm audit --omit=dev --audit-level=high`) a cada push na `main` e em pull requests.
 
-## 📁 Estrutura
+## Endpoints consumidos
 
-```
-src/
-├── api/          # cliente Axios
-├── components/   # HotelCard, RoomCard, Sidebar
-├── hooks/        # React Query: hotéis, quartos, auth
-├── layouts/      # AdminLayout
-├── pages/        # Login, Dashboard, Hotels, Rooms e formulários
-├── routes/       # ProtectedRoute
-└── style/        # estilos por tela
-```
+| Método | Caminho | Uso no painel |
+|---|---|---|
+| `POST` | `/auth/login` | Login |
+| `GET` | `/auth/me` | Confirma a sessão |
+| `POST` | `/auth/logout` | Sair |
+| `GET` | `/api/v1/hotels` | Lista de hotéis |
+| `GET` | `/api/v1/hotels/{id}` | Dados de um hotel na edição |
+| `POST` | `/api/v1/hotels` | Cria hotel |
+| `PUT` | `/api/v1/hotels/{id}` | Atualiza hotel |
+| `DELETE` | `/api/v1/hotels/{id}` | Exclui hotel |
+| `GET` | `/api/v1/rooms/hotel/{hotelId}` | Quartos de um hotel |
+| `GET` | `/api/v1/rooms/{id}` | Dados de um quarto na edição |
+| `POST` | `/api/v1/rooms` | Cria quarto |
+| `PUT` | `/api/v1/rooms/{id}` | Atualiza quarto |
 
-## 🔗 Backend
+## Limitações conhecidas
+
+- O painel não envia imagens. Os campos de imagem aceitam apenas URL.
+- A API não tem papéis. Qualquer usuário autenticado pode criar, editar e excluir hotéis e quartos.
+- Não há tratamento específico para cada erro da API. Os formulários mostram uma mensagem genérica.
+- O `useRooms` tem um ramo sem `hotelId` que foi removido; a consulta só roda com `hotelId`.
+
+## Backend
 
 A API está em [joaoalexandre2/backend-hotels-api](https://github.com/joaoalexandre2/backend-hotels-api).
-
----
-
-<div align="center">
-Feito por <a href="https://github.com/joaoalexandre2">João Alexandre</a>
-</div>
