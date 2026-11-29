@@ -74,7 +74,7 @@ export default function Hotels() {
           </div>
 
           {/* LISTA */}
-          {hotels.map((hotel: any) => (
+          {hotels.map((hotel) => (
             <div key={hotel.id} className="hotel-card">
               {/* IMAGEM */}
               <div className="hotel-image" />

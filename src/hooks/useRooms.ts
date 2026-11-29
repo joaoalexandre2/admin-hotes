@@ -34,11 +34,12 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
+import type { Room } from "../types/hotel";
 
 export function useRooms(hotelId?: number) {
   return useQuery({
     queryKey: ["rooms", hotelId],
-    queryFn: async () => {
+    queryFn: async (): Promise<Room[]> => {
       if (!hotelId) {
         const res = await api.get("/rooms"); // todos os quartos
         return res.data;

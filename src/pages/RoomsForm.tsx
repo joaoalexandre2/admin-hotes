@@ -433,6 +433,7 @@
 // }
 
 import { useState, useEffect } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import "../style/hotelForm.css";
@@ -445,7 +446,7 @@ export default function RoomsForm() {
 
   const isEdit = !!id;
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(isEdit);
 
   const [form, setForm] = useState({
     roomNumber: "",
@@ -461,8 +462,6 @@ export default function RoomsForm() {
   // ============================
   useEffect(() => {
     if (isEdit) {
-      setLoading(true);
-
       api
         .get(`/rooms/${id}`)
         .then((res) => {
@@ -487,8 +486,9 @@ export default function RoomsForm() {
   // ============================
   // INPUT CHANGE
   // ============================
-  const handleChange = (e: any) => {
-    const { name, value, type, checked } = e.target;
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
 
     setForm({
       ...form,
@@ -499,7 +499,7 @@ export default function RoomsForm() {
   // ============================
   // SUBMIT (CREATE + UPDATE)
   // ============================
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     try {

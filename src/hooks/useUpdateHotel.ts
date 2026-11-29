@@ -5,7 +5,7 @@ export const useUpdateHotel = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }: any) => {
+    mutationFn: async ({ id, data }: { id: number | string; data: Record<string, unknown> }) => {
       await api.put(`/hotels/${id}`, data);
     },
 

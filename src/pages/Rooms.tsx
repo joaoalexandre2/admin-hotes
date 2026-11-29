@@ -101,7 +101,7 @@ export default function Rooms() {
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {rooms.map((room: any) => (
+          {rooms.map((room) => (
             <RoomCard key={room.id} room={room} />
           ))}
         </div>
