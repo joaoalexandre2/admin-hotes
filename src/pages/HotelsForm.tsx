@@ -1,6 +1,8 @@
 
 
 import { useState, useEffect } from "react";
+import type { FormEvent } from "react";
+import type { AxiosError } from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import "../style/hotelForm.css";
@@ -52,7 +54,7 @@ export default function HotelForm() {
     }
   };
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!form.name || !form.city || !form.address || Number(form.pricePerNight) <= 0) {
@@ -80,8 +82,8 @@ export default function HotelForm() {
 
       navigate("/app/hotels");
 
-    } catch (error: any) {
-      console.log(error.response?.data);
+    } catch (error) {
+      console.log((error as AxiosError).response?.data);
       alert("Erro ao salvar");
     }
   };

@@ -26,5 +26,8 @@ jobs:
       - name: Dependências
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Tipos e build
         run: npm run build
