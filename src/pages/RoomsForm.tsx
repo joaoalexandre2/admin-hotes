@@ -481,7 +481,7 @@ export default function RoomsForm() {
         })
         .finally(() => setLoading(false));
     }
-  }, [id]);
+  }, [id, isEdit]);
 
   // ============================
   // INPUT CHANGE
