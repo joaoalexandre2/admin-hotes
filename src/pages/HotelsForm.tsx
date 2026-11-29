@@ -45,7 +45,7 @@ export default function HotelForm() {
         setAmenities(data.amenities || []);
       });
     }
-  }, [id]);
+  }, [id, isEdit]);
 
   const addAmenity = () => {
     if (amenity.trim()) {
