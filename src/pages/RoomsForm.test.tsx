@@ -61,4 +61,16 @@ describe("RoomsForm", () => {
     );
     expect(api.post).not.toHaveBeenCalled();
   });
+
+  it("na criação, não envia o formulário com campos vazios", () => {
+    const alerta = vi.spyOn(window, "alert").mockImplementation(() => {});
+    const { container } = renderizar("/app/hotels/3/rooms/new");
+
+    const formulario = container.querySelector("form");
+    if (!formulario) throw new Error("formulário não encontrado");
+    fireEvent.submit(formulario);
+
+    expect(alerta).toHaveBeenCalledWith("Preencha os campos obrigatórios com valores válidos");
+    expect(api.post).not.toHaveBeenCalled();
+  });
 });

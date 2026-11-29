@@ -502,6 +502,20 @@ export default function RoomsForm() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
+    // Mesmas regras do backend (RoomRequestDTO): campos obrigatórios e valores positivos.
+    const positivo = (valor: string) => Number(valor) > 0;
+    const dadosValidos =
+      form.roomNumber !== "" &&
+      form.type.trim() !== "" &&
+      positivo(form.beds) &&
+      positivo(form.capacity) &&
+      positivo(form.price);
+
+    if (!dadosValidos) {
+      alert("Preencha os campos obrigatórios com valores válidos");
+      return;
+    }
+
     try {
       const payload = {
         ...form,
