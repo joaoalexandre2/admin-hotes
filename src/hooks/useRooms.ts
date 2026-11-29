@@ -39,16 +39,12 @@ import type { Room } from "../types/hotel";
 export function useRooms(hotelId?: number) {
   return useQuery({
     queryKey: ["rooms", hotelId],
+    // Endpoint do RoomController do backend-hotels-api: GET /api/v1/rooms/hotel/{hotelId}.
+    // O backend não lista todos os quartos, então a consulta só roda com hotelId.
     queryFn: async (): Promise<Room[]> => {
-      if (!hotelId) {
-        const res = await api.get("/rooms"); // todos os quartos
-        return res.data;
-      } else {
-        // Endpoint do RoomController do backend-hotels-api: GET /api/v1/rooms/hotel/{hotelId}
-        const res = await api.get(`/rooms/hotel/${hotelId}`);
-        return res.data;
-      }
+      const res = await api.get(`/rooms/hotel/${hotelId}`);
+      return res.data;
     },
-    enabled: !!hotelId, // só executa se hotelId existir
+    enabled: !!hotelId,
   });
 }
